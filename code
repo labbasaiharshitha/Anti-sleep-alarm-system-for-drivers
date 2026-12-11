@@ -1,0 +1,83 @@
+#include<SoftwareSerial.h>
+#include<LiquidCrystal.h>
+LiquidCrystal lcd(10,11,4,5,6,7);
+
+int flag=0;
+String str="";
+#define motor 12
+#define alarm 13
+#define selfstart 3 
+#define eye 2
+
+void setup()
+{
+  lcd.begin(16,2);
+
+  Serial.begin(9600);
+ 
+  
+   pinMode(eye, INPUT);
+ pinMode(selfstart, INPUT);
+  pinMode(alarm, OUTPUT);
+   pinMode(motor, OUTPUT);
+ lcd.setCursor(0,0);
+  lcd.print("ANTI SLEEP");
+  lcd.setCursor(0,1);
+  lcd.print("DEVICE FOR DRIVERS");
+   digitalWrite(alarm,LOW);
+   digitalWrite(motor,LOW);
+    digitalWrite(selfstart,HIGH);
+   
+  delay(2000);
+}
+void loop()
+{
+  lcd.setCursor(0,0);
+  lcd.print("ANTI SLEEP");
+  lcd.setCursor(0,1);
+  lcd.print("DEVICE FOR DRIVERS");
+ if (digitalRead(selfstart)==LOW)
+    {
+      delay(100);
+      
+      {
+       // digitalWrite(alarm,HIGH);
+         delay(100);
+         digitalWrite(motor,HIGH);
+        lcd.begin(16,2);
+        lcd.setCursor(0,0);
+        lcd.print("VEHICLE STARTED");
+         lcd.setCursor(0,1);
+        //lcd.print("VEHICLE STOPPED");
+         delay(2000);
+       
+         delay(2000); 
+          lcd.clear();
+      }
+    }
+  
+ 
+   
+     if (digitalRead(eye)==LOW)
+    {
+      delay(100); if(digitalRead(eye)==LOW){
+      
+      {
+         digitalWrite(alarm,HIGH);
+         delay(3000);
+         digitalWrite(motor,LOW);
+        lcd.begin(16,2);
+        lcd.setCursor(0,0);
+        lcd.print("DRIVER SLEEPING ");
+         lcd.setCursor(0,1);
+        lcd.print("VEHICLE STOPPED");
+         delay(2000);
+       digitalWrite(alarm,LOW);
+       
+         delay(2000); 
+          lcd.clear();
+      }
+    }
+    }
+     
+}
